@@ -1,11 +1,52 @@
 akshare 1.20.42
-[OK]   指数日线(东财): 22 行, 1.0s, 列 ['date', 'open', 'close', 'high', 'low', 'volume']
-[OK]   中证指数日线: 22 行, 1.0s, 列 ['日期', '指数代码', '指数中文全称', '指数中文简称', '指数英文全称', '指数英文简称']
-[OK]   新浪指数日线: 4015 行, 2.0s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
-[OK]   新浪ETF日线: 3535 行, 0.1s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
-[OK]   新浪ETF日线(深): 3533 行, 0.1s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
-[OK]   上交所ETF份额: 941 行, 4.0s, 列 ['序号', '基金代码', '基金简称', 'ETF类型', '统计日期', '基金份额']
-[FAIL] 深交所ETF份额: ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) (3.6s)
+[FAIL] 指数日线(东财): Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 (1.7s)
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/akshare/utils/http.py", line 120, in request
+    response = requests.request(method, url, **_apply_defaults(kwargs))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Blue-pill-monitor/Blue-pill-monitor/diagnose.py", line 36, in <module>
+    df = fn()
+         ^^^^
+  File "/home/runner/work/Blue-pill-monitor/Blue-pill-monitor/diagnose.py", line 17, in <lambda>
+    ("指数日线(东财)", lambda: ak.stock_zh_index_daily_em(symbol="sh000300", start_date=start, end_date=end)),
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+akshare.utils.http.Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。
+[OK]   中证指数日线: 22 行, 0.8s, 列 ['日期', '指数代码', '指数中文全称', '指数中文简称', '指数英文全称', '指数英文简称']
+[OK]   新浪指数日线: 4015 行, 1.8s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
+[OK]   新浪ETF日线: 3535 行, 0.3s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
+[OK]   新浪ETF日线(深): 3533 行, 0.5s, 列 ['date', 'open', 'high', 'low', 'close', 'volume']
+[OK]   上交所ETF份额: 941 行, 3.4s, 列 ['序号', '基金代码', '基金简称', 'ETF类型', '统计日期', '基金份额']
+[FAIL] 深交所ETF份额: ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer')) (1.6s)
 Traceback (most recent call last):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
     response = self._make_request(
@@ -44,19 +85,60 @@ Traceback (most recent call last):
     ("东财ETF实时", lambda: ak.fund_etf_spot_em()),
                             ^^^^^^^^^^^^^^^^^^^^^
 requests.exceptions.HTTPError: 502 Server Error: Bad Gateway for url: https://push2delay.eastmoney.com/api/qt/clist/get?pn=1&pz=100&po=1&np=1&ut=bd1d9ddb04089700cf9c27f6f7426281&fltt=2&invt=2&wbp2u=%7C0%7C0%7C0%7Cweb&fid=f12&fs=b%3AMK0021%2Cb%3AMK0022%2Cb%3AMK0023%2Cb%3AMK0024%2Cb%3AMK0827&fields=f1%2Cf2%2Cf3%2Cf4%2Cf5%2Cf6%2Cf7%2Cf8%2Cf9%2Cf10%2Cf12%2Cf13%2Cf14%2Cf15%2Cf16%2Cf17%2Cf18%2Cf20%2Cf21%2Cf23%2Cf24%2Cf25%2Cf22%2Cf11%2Cf30%2Cf31%2Cf32%2Cf33%2Cf34%2Cf35%2Cf38%2Cf62%2Cf63%2Cf64%2Cf65%2Cf66%2Cf69%2Cf72%2Cf75%2Cf78%2Cf81%2Cf84%2Cf87%2Cf115%2Cf124%2Cf128%2Cf136%2Cf152%2Cf184%2Cf297%2Cf402%2Cf441
-[OK]   东财ETF日线: 22 行, 0.7s, 列 ['日期', '开盘', '收盘', '最高', '最低', '成交量']
-  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [00:01<00:06,  1.09s/it] 29%|██▊       | 2/7 [00:02<00:07,  1.47s/it] 43%|████▎     | 3/7 [00:04<00:05,  1.41s/it] 57%|█████▋    | 4/7 [00:05<00:04,  1.37s/it] 71%|███████▏  | 5/7 [01:34<01:05, 32.98s/it] 86%|████████▌ | 6/7 [01:43<00:24, 24.78s/it]100%|██████████| 7/7 [01:44<00:00, 17.19s/it]                                             [OK]   东财两融: 3447 行, 106.6s, 列 ['日期', '融资余额', '融券余额', '融资买入额', '融券卖出额', '证券公司数量']
-  0%|          | 0/19 [00:00<?, ?it/s]  5%|▌         | 1/19 [00:00<00:16,  1.11it/s] 11%|█         | 2/19 [00:02<00:17,  1.04s/it] 16%|█▌        | 3/19 [00:02<00:11,  1.34it/s] 21%|██        | 4/19 [00:03<00:11,  1.28it/s] 26%|██▋       | 5/19 [00:03<00:09,  1.55it/s] 32%|███▏      | 6/19 [00:04<00:09,  1.39it/s] 37%|███▋      | 7/19 [00:13<00:42,  3.52s/it] 42%|████▏     | 8/19 [00:25<01:06,  6.07s/it] 47%|████▋     | 9/19 [00:26<00:44,  4.43s/it] 53%|█████▎    | 10/19 [00:27<00:29,  3.33s/it] 58%|█████▊    | 11/19 [00:28<00:21,  2.73s/it] 63%|██████▎   | 12/19 [00:29<00:15,  2.24s/it] 68%|██████▊   | 13/19 [00:30<00:11,  1.97s/it] 74%|███████▎  | 14/19 [00:31<00:07,  1.56s/it] 79%|███████▉  | 15/19 [00:32<00:05,  1.46s/it] 84%|████████▍ | 16/19 [00:34<00:04,  1.61s/it] 89%|████████▉ | 17/19 [00:35<00:02,  1.38s/it] 95%|█████████▍| 18/19 [00:36<00:01,  1.31s/it]100%|██████████| 19/19 [00:37<00:00,  1.12s/it]                                               [OK]   东财公告: 1832 行, 38.5s, 列 ['代码', '名称', '公告标题', '公告类型', '公告日期', '网址']
-[OK]   财联社快讯: 20 行, 1.3s, 列 ['标题', '内容', '发布日期', '发布时间']
-[OK]   东财十大流通股东: 10 行, 0.8s, 列 ['名次', '股东名称', '股东性质', '股份类型', '持股数', '占总流通股本持股比例']
+[FAIL] 东财ETF日线: Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。 (1.6s)
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+               ^^^^^^^^^^^^^^^^^^
+http.client.RemoteDisconnected: Remote end closed connection without response
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/akshare/utils/http.py", line 120, in request
+    response = requests.request(method, url, **_apply_defaults(kwargs))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/runner/work/Blue-pill-monitor/Blue-pill-monitor/diagnose.py", line 36, in <module>
+    df = fn()
+         ^^^^
+  File "/home/runner/work/Blue-pill-monitor/Blue-pill-monitor/diagnose.py", line 25, in <lambda>
+    ("东财ETF日线", lambda: ak.fund_etf_hist_em(symbol="510300", period="daily", start_date=start, end_date=end, adjust="")),
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+akshare.utils.http.Push2RateLimitError: 东方财富 push2 行情服务器断开了连接，通常是短时间内请求过多，当前 IP 被临时限流。首次限流一般约 5 分钟后恢复，反复触发后可能需要 40 分钟以上；等待期间不要重复调用东方财富的行情接口，否则会延长限流。
+  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [00:11<01:06, 11.10s/it] 29%|██▊       | 2/7 [00:12<00:27,  5.43s/it] 43%|████▎     | 3/7 [00:14<00:15,  3.91s/it] 57%|█████▋    | 4/7 [00:16<00:09,  3.05s/it] 71%|███████▏  | 5/7 [00:17<00:04,  2.40s/it] 86%|████████▌ | 6/7 [00:19<00:02,  2.36s/it]100%|██████████| 7/7 [00:21<00:00,  2.11s/it]                                             [OK]   东财两融: 3447 行, 23.6s, 列 ['日期', '融资余额', '融券余额', '融资买入额', '融券卖出额', '证券公司数量']
+  0%|          | 0/19 [00:00<?, ?it/s]  5%|▌         | 1/19 [00:01<00:25,  1.40s/it] 11%|█         | 2/19 [00:03<00:30,  1.82s/it] 16%|█▌        | 3/19 [00:06<00:35,  2.24s/it] 21%|██        | 4/19 [00:19<01:39,  6.60s/it] 26%|██▋       | 5/19 [00:36<02:25, 10.41s/it] 32%|███▏      | 6/19 [00:38<01:35,  7.35s/it] 37%|███▋      | 7/19 [00:45<01:26,  7.20s/it] 42%|████▏     | 8/19 [00:49<01:10,  6.45s/it] 47%|████▋     | 9/19 [00:51<00:49,  5.00s/it] 53%|█████▎    | 10/19 [00:53<00:36,  4.11s/it] 58%|█████▊    | 11/19 [00:54<00:24,  3.12s/it] 63%|██████▎   | 12/19 [00:55<00:17,  2.55s/it] 68%|██████▊   | 13/19 [00:58<00:14,  2.44s/it] 74%|███████▎  | 14/19 [00:58<00:09,  1.97s/it] 79%|███████▉  | 15/19 [00:59<00:06,  1.64s/it] 84%|████████▍ | 16/19 [01:01<00:04,  1.59s/it] 89%|████████▉ | 17/19 [01:02<00:02,  1.45s/it] 95%|█████████▍| 18/19 [01:03<00:01,  1.43s/it]100%|██████████| 19/19 [01:04<00:00,  1.33s/it]                                               [OK]   东财公告: 1832 行, 65.9s, 列 ['代码', '名称', '公告标题', '公告类型', '公告日期', '网址']
+[OK]   财联社快讯: 20 行, 2.4s, 列 ['标题', '内容', '发布日期', '发布时间']
+[OK]   东财十大流通股东: 10 行, 1.3s, 列 ['名次', '股东名称', '股东性质', '股份类型', '持股数', '占总流通股本持股比例']
 1/7 指数行情（交易日历、成交额）
 2/7 上交所ETF份额（10 个交易日）
 3/7 深交所ETF份额（仅最新）
 4/7 东方财富份额（补缺）
 5/7 ETF行情
 6/7 融资余额
-  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [00:01<00:09,  1.64s/it] 29%|██▊       | 2/7 [00:03<00:08,  1.71s/it] 43%|████▎     | 3/7 [00:04<00:06,  1.60s/it] 57%|█████▋    | 4/7 [00:06<00:04,  1.49s/it] 71%|███████▏  | 5/7 [00:09<00:04,  2.31s/it] 86%|████████▌ | 6/7 [00:11<00:01,  1.98s/it]100%|██████████| 7/7 [00:12<00:00,  1.75s/it]                                             7/7 公告与快讯
-  0%|          | 0/19 [00:00<?, ?it/s]  5%|▌         | 1/19 [00:00<00:11,  1.52it/s] 11%|█         | 2/19 [00:01<00:13,  1.26it/s] 16%|█▌        | 3/19 [00:02<00:13,  1.18it/s] 21%|██        | 4/19 [00:03<00:12,  1.19it/s] 26%|██▋       | 5/19 [00:04<00:12,  1.12it/s] 32%|███▏      | 6/19 [00:05<00:13,  1.04s/it] 37%|███▋      | 7/19 [00:08<00:18,  1.56s/it] 42%|████▏     | 8/19 [00:09<00:14,  1.35s/it] 47%|████▋     | 9/19 [00:10<00:12,  1.22s/it] 53%|█████▎    | 10/19 [00:10<00:09,  1.07s/it] 58%|█████▊    | 11/19 [00:12<00:09,  1.19s/it] 63%|██████▎   | 12/19 [00:13<00:07,  1.08s/it] 68%|██████▊   | 13/19 [00:13<00:06,  1.02s/it] 74%|███████▎  | 14/19 [00:14<00:04,  1.05it/s] 79%|███████▉  | 15/19 [00:15<00:04,  1.01s/it] 84%|████████▍ | 16/19 [00:16<00:02,  1.03it/s] 89%|████████▉ | 17/19 [00:18<00:02,  1.12s/it] 95%|█████████▍| 18/19 [00:19<00:01,  1.01s/it]100%|██████████| 19/19 [00:19<00:00,  1.11it/s]                                                 0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:01<00:20,  1.21s/it] 11%|█         | 2/18 [00:02<00:23,  1.47s/it] 17%|█▋        | 3/18 [00:03<00:17,  1.17s/it] 22%|██▏       | 4/18 [00:04<00:14,  1.05s/it] 28%|██▊       | 5/18 [00:05<00:13,  1.07s/it] 33%|███▎      | 6/18 [00:06<00:12,  1.01s/it] 39%|███▉      | 7/18 [00:07<00:10,  1.03it/s] 44%|████▍     | 8/18 [00:08<00:09,  1.08it/s] 50%|█████     | 9/18 [00:09<00:08,  1.12it/s] 56%|█████▌    | 10/18 [00:10<00:07,  1.10it/s] 61%|██████    | 11/18 [00:10<00:06,  1.14it/s] 67%|██████▋   | 12/18 [00:12<00:06,  1.16s/it] 72%|███████▏  | 13/18 [00:14<00:07,  1.45s/it] 78%|███████▊  | 14/18 [00:15<00:05,  1.27s/it] 83%|████████▎ | 15/18 [00:16<00:03,  1.15s/it] 89%|████████▉ | 16/18 [00:17<00:02,  1.09s/it] 94%|█████████▍| 17/18 [00:18<00:01,  1.02s/it]100%|██████████| 18/18 [00:18<00:00,  1.11it/s]                                                 0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [00:01<00:25,  1.57s/it] 12%|█▏        | 2/17 [00:02<00:17,  1.15s/it] 18%|█▊        | 3/17 [00:03<00:14,  1.02s/it] 24%|██▎       | 4/17 [00:04<00:12,  1.06it/s] 29%|██▉       | 5/17 [00:05<00:12,  1.00s/it] 35%|███▌      | 6/17 [00:06<00:10,  1.03it/s] 41%|████      | 7/17 [00:07<00:10,  1.03s/it] 47%|████▋     | 8/17 [00:14<00:26,  2.95s/it] 53%|█████▎    | 9/17 [00:17<00:22,  2.87s/it] 59%|█████▉    | 10/17 [00:18<00:16,  2.37s/it] 65%|██████▍   | 11/17 [00:19<00:12,  2.07s/it] 71%|███████   | 12/17 [00:20<00:08,  1.72s/it] 76%|███████▋  | 13/17 [00:21<00:05,  1.45s/it] 82%|████████▏ | 14/17 [00:22<00:03,  1.29s/it] 88%|████████▊ | 15/17 [00:23<00:02,  1.25s/it] 94%|█████████▍| 16/17 [00:24<00:01,  1.13s/it]100%|██████████| 17/17 [00:24<00:00,  1.03it/s]                                               ETF定期报告（20%披露）
+  0%|          | 0/7 [00:00<?, ?it/s] 14%|█▍        | 1/7 [00:01<00:10,  1.81s/it] 29%|██▊       | 2/7 [00:03<00:08,  1.76s/it] 43%|████▎     | 3/7 [00:05<00:07,  1.94s/it] 57%|█████▋    | 4/7 [00:13<00:12,  4.12s/it] 71%|███████▏  | 5/7 [00:21<00:11,  5.77s/it] 86%|████████▌ | 6/7 [00:26<00:05,  5.35s/it]100%|██████████| 7/7 [00:28<00:00,  4.24s/it]                                             7/7 公告与快讯
+  0%|          | 0/19 [00:00<?, ?it/s]  5%|▌         | 1/19 [00:03<00:54,  3.05s/it] 11%|█         | 2/19 [00:04<00:32,  1.90s/it] 16%|█▌        | 3/19 [00:05<00:28,  1.78s/it] 21%|██        | 4/19 [00:06<00:20,  1.38s/it] 26%|██▋       | 5/19 [00:09<00:27,  1.98s/it] 32%|███▏      | 6/19 [00:11<00:23,  1.83s/it] 37%|███▋      | 7/19 [00:12<00:20,  1.73s/it] 42%|████▏     | 8/19 [00:13<00:15,  1.45s/it] 47%|████▋     | 9/19 [00:15<00:16,  1.64s/it] 53%|█████▎    | 10/19 [00:16<00:12,  1.39s/it] 58%|█████▊    | 11/19 [00:19<00:15,  1.89s/it] 63%|██████▎   | 12/19 [00:20<00:11,  1.60s/it] 68%|██████▊   | 13/19 [00:21<00:09,  1.60s/it] 74%|███████▎  | 14/19 [00:27<00:14,  2.84s/it] 79%|███████▉  | 15/19 [00:28<00:08,  2.24s/it] 84%|████████▍ | 16/19 [00:30<00:06,  2.04s/it] 89%|████████▉ | 17/19 [00:32<00:04,  2.09s/it] 95%|█████████▍| 18/19 [00:33<00:01,  1.88s/it]100%|██████████| 19/19 [00:35<00:00,  1.99s/it]                                                 0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:16,  1.00it/s] 11%|█         | 2/18 [00:02<00:22,  1.41s/it] 17%|█▋        | 3/18 [00:04<00:24,  1.61s/it] 22%|██▏       | 4/18 [00:05<00:18,  1.32s/it] 28%|██▊       | 5/18 [00:06<00:15,  1.19s/it] 33%|███▎      | 6/18 [00:07<00:14,  1.17s/it] 39%|███▉      | 7/18 [00:08<00:11,  1.06s/it] 44%|████▍     | 8/18 [00:09<00:12,  1.24s/it] 50%|█████     | 9/18 [00:12<00:15,  1.71s/it] 56%|█████▌    | 10/18 [00:14<00:13,  1.73s/it] 61%|██████    | 11/18 [00:15<00:10,  1.50s/it] 67%|██████▋   | 12/18 [00:17<00:10,  1.68s/it] 72%|███████▏  | 13/18 [00:19<00:08,  1.73s/it] 78%|███████▊  | 14/18 [00:20<00:05,  1.46s/it] 83%|████████▎ | 15/18 [00:21<00:03,  1.31s/it] 89%|████████▉ | 16/18 [00:23<00:02,  1.47s/it] 94%|█████████▍| 17/18 [00:24<00:01,  1.44s/it]100%|██████████| 18/18 [00:25<00:00,  1.20s/it]                                                 0%|          | 0/17 [00:00<?, ?it/s]                                        0%|          | 0/17 [00:00<?, ?it/s]  6%|▌         | 1/17 [00:02<00:34,  2.17s/it] 12%|█▏        | 2/17 [00:02<00:20,  1.35s/it] 18%|█▊        | 3/17 [00:03<00:15,  1.13s/it] 24%|██▎       | 4/17 [00:05<00:17,  1.32s/it] 29%|██▉       | 5/17 [00:07<00:20,  1.67s/it] 35%|███▌      | 6/17 [00:10<00:21,  1.99s/it] 41%|████      | 7/17 [00:11<00:17,  1.74s/it] 47%|████▋     | 8/17 [00:16<00:24,  2.73s/it] 53%|█████▎    | 9/17 [00:17<00:18,  2.32s/it] 59%|█████▉    | 10/17 [00:19<00:14,  2.02s/it] 65%|██████▍   | 11/17 [00:20<00:10,  1.70s/it] 71%|███████   | 12/17 [00:21<00:07,  1.45s/it] 76%|███████▋  | 13/17 [00:22<00:06,  1.56s/it] 82%|████████▏ | 14/17 [00:23<00:04,  1.39s/it] 88%|████████▊ | 15/17 [00:25<00:03,  1.53s/it] 94%|█████████▍| 16/17 [00:27<00:01,  1.49s/it]100%|██████████| 17/17 [00:27<00:00,  1.25s/it]                                               ETF定期报告（20%披露）
     510300 华泰柏瑞沪深300交易型开放式指数证券投资基金2026年第3季度报告：期末份额 24119587690.0，国家队候选无人≥20%=True，≥20%机构=[]，≥20%其他产品=[]，汇金点名={}
     510310 易方达沪深300交易型开放式指数发起式证券投资基金2026年第3季度报告：期末份额 12031903922.0，国家队候选无人≥20%=True，≥20%机构=[]，≥20%其他产品=[(54.12, 44.98)]，汇金点名={}
     510330 华夏沪深300交易型开放式指数证券投资基金2026年第3季度报告：期末份额 8507049828.0，国家队候选无人≥20%=True，≥20%机构=[]，≥20%其他产品=[(28.07, 32.99)]，汇金点名={}
